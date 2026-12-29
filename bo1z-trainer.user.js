@@ -3,11 +3,11 @@
 // @namespace    local.bo1z.enhanced
 // @version      1.5
 // @description  Solo-only memory scanner hotkeys for the vel.gg BO1 Zombies web port. Alt+I shows help.
-// @match        https://vel.gg/bo1z*
+// @match        *://vel.gg/*
+// @match        *://*.vel.gg/*
 // @run-at       document-start
 // @grant        none
 // @inject-into  page
-// @noframes
 // ==/UserScript==
 
 (() => {
