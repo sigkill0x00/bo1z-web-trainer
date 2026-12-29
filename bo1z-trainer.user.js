@@ -5,6 +5,9 @@
 // @description  Solo-only memory scanner hotkeys for the vel.gg BO1 Zombies web port. Alt+I shows help.
 // @match        *://vel.gg/bsz*
 // @match        *://*.vel.gg/bsz*
+// @homepageURL  https://github.com/sigkill0x00/bo1z-web-trainer
+// @downloadURL  https://github.com/sigkill0x00/bo1z-web-trainer/raw/main/bo1z-trainer.user.js
+// @updateURL    https://github.com/sigkill0x00/bo1z-web-trainer/raw/main/bo1z-trainer.user.js
 // @run-at       document-start
 // @grant        none
 // @inject-into  page
