@@ -1,54 +1,67 @@
 # BO1Z web trainer
 
-A userscript for the BO1 Zombies web port at `https://vel.gg/bo1z`. It finds your points and health in the game's memory and changes them, using hotkeys. It's meant for solo games only.
+A userscript for the BO1 Zombies web port at `https://vel.gg/bsz`. It finds your points, ammo and health in the game's memory and changes them, using hotkeys. It's meant for solo games only.
 
-## Install (Brave or another Chromium-based browser)
+Version 1.5 is a modified build of [hamshub/bo1z-web-trainer](https://github.com/hamshub/bo1z-web-trainer).
 
-1. Install **Violentmonkey** or **Tampermonkey** from the Chrome Web Store.
-2. Open `brave://extensions`, go to the extension's **Details** and turn on **Allow User Scripts**. Without this the script won't run.
-3. Click **[Install the script](https://github.com/hamshub/bo1z-web-trainer/raw/main/bo1z-trainer.user.js)**. The extension opens an install page; click **Install**. It checks this repo for updates automatically.
-4. Open `https://vel.gg/bsz`. A `[trainer] ready` line in the bottom-left corner means it's active.
+## Install
 
-![Map select screen with the trainer's status line in the bottom-left corner](menu.png)
+1. Install a userscript manager:
+   - **Chromium browsers (Brave, Chrome, Edge):** ScriptCat or Tampermonkey.
+   - **Firefox:** Violentmonkey or Tampermonkey.
+2. On Chromium, open the extension's **Details** page (`brave://extensions`, `chrome://extensions` or `edge://extensions`) and turn on **Allow User Scripts**. On browser engines older than 138, turn on **Developer mode** instead. Then restart the browser.
+3. Click **[Install the script](https://github.com/sigkill0x00/bo1z-web-trainer/raw/main/bo1z-trainer.user.js)**, then confirm in the manager's install page.
+4. Disable any older copy of the trainer.
+5. Open `https://vel.gg/bsz`. A `[trainer] ready` box in the bottom-left corner means it's active.
 
-Always start from the landing page (`/bo1z`) and pick the map there. The script has to be running before the game engine loads.
+The manager checks this repository for new versions automatically.
+
+![Map select screen with the trainer's status box in the bottom-left corner](menu.png)
+
+Load the page first and then pick a map. The script has to be running before the game engine loads.
 
 ## Hotkeys
 
 | Key | What it does |
 |---|---|
-| **Alt+P** | Asks for your current points, then searches or narrows the matches. Leave it blank to start a new search. |
-| **Alt+O** | Sets points to 500,000 |
-| **Alt+H** | Health search: press it at full health |
-| **Alt+J** | Health search: press it right after taking damage |
-| **Alt+K** | Starts a new health search |
+| **Alt+P** | Searches or narrows your points. Leave blank to start over. |
+| **Alt+O** | Sets points (500,000 by default) |
+| **Alt+U** | Searches or narrows ammo. Leave blank to start over. |
+| **Alt+Y** | Ammo freeze on/off |
+| **Alt+H** | Health search: press at full health |
+| **Alt+J** | Health search: press right after taking damage |
+| **Alt+M** | Sets max health (100 by default) and restarts the health search |
 | **Alt+G** | God mode on/off |
+| **Alt+X** | Resets all searches and turns off freezes |
+| **Alt+I** | Shows or hides the in-game help |
 
-The status line shows how many matches are left: `pts:` for points and `hp:` for health. Alt+O and Alt+G only work once there are 16 or fewer matches. Writing to more addresses than that could crash the game.
+The status box shows the remaining matches as `pts:`, `ammo:` and `hp:`. Setting and freezing only work with 16 or fewer matches, because writing to many addresses could crash the game.
 
 ![In game with the points edited and god mode on](ingame.png)
 
-## Points
+## Points and ammo
 
-1. Press **Alt+P** and enter the points shown on the HUD (500 at the start of a match).
-2. Earn or spend points, then press **Alt+P** again and enter the new number.
-3. Repeat until `pts:` shows only a few matches, then press **Alt+O**.
+1. Press **Alt+P** (points) or **Alt+U** (ammo) and enter the number shown on the HUD.
+2. Change the value in game, then search again with the new number.
+3. Repeat until 16 or fewer matches remain.
+4. Press **Alt+O** to set points, or **Alt+Y** to freeze ammo.
 
-If your points change while you're typing a number in, the search can end with no matches. Press Alt+P, leave it blank to start over, then repeat the steps.
+The HUD may show clip and reserve ammo separately. Search for one of them at a time.
 
-## Health / god mode
-
-You can't see your health as a number, so the search works from full health and damaged health instead:
+## Health and god mode
 
 1. At full health, press **Alt+H**. The first search can take a moment.
-2. Get hit (the screen turns red) and press **Alt+J** right away.
+2. Get hit and press **Alt+J** right away.
 3. Wait until you've fully regenerated and press **Alt+H** again.
 4. Repeat steps 2–3 until `hp:` is 16 or fewer, then press **Alt+G**.
 
-> **Note: this is not full god mode.** The script resets your health to 100 every 20 ms, but the game still applies damage in between. If several zombies hit you at the same moment, or you take one very large hit, you can still go down.
+If your max health changes (for example with Juggernog), press **Alt+M**, enter the new value and search again.
+
+> **This is not full invincibility.** The script restores health every 20 ms, but heavy damage between two restores can still down you.
 
 ## Troubleshooting
 
-- **The status line still shows `pts:-` after the map loads:** the script missed the game engine. Reload `https://vel.gg/bo1z` and pick the map again.
-- **A search ends with 0 matches:** the value changed between two presses. Start a new search (Alt+P with a blank entry, or Alt+K for health).
-- **The script doesn't run at all:** check that **Allow User Scripts** is on for the extension (install step 2).
+- **The script doesn't run:** check that **Allow User Scripts** is on, the script is enabled, and the address starts with `https://vel.gg/bsz`.
+- **"No game memory captured":** reload the page. If it keeps happening, the game may create its memory somewhere this script can't reach, such as a Web Worker.
+- **A search ends with 0 matches:** the value changed, or the game stores it in a format the scanner doesn't read. The search resets automatically.
+- **Things stop working after a restart or map change:** press **Alt+X** and search again.
