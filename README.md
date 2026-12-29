@@ -7,7 +7,7 @@ A userscript for the BO1 Zombies web port at `https://vel.gg/bo1z`. It finds you
 1. Install **Violentmonkey** or **Tampermonkey** from the Chrome Web Store.
 2. Open `brave://extensions`, go to the extension's **Details** and turn on **Allow User Scripts**. Without this the script won't run.
 3. Click **[Install the script](https://github.com/hamshub/bo1z-web-trainer/raw/main/bo1z-trainer.user.js)**. The extension opens an install page; click **Install**. It checks this repo for updates automatically.
-4. Open `https://vel.gg/bo1z`. A `[trainer] ready` line in the bottom-left corner means it's active.
+4. Open `https://vel.gg/bsz`. A `[trainer] ready` line in the bottom-left corner means it's active.
 
 ![Map select screen with the trainer's status line in the bottom-left corner](menu.png)
 
